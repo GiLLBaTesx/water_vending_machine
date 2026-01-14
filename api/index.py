@@ -4,7 +4,7 @@ import os
 import json
 
 app = Flask(__name__)
-DB_FILE = "/tmp/water_vending.db"  # Vercel uses /tmp for writable storage
+DB_FILE = os.environ.get('DATABASE_URL', 'water_vending.db').replace('postgresql://', '')
 
 def init_db():
     """Initialize database"""
